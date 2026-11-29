@@ -91,6 +91,13 @@ They do not constitute clinical performance estimates. See
 `docs/synthetic_baseline_evaluation_v0.1.md` for the full confusion matrix,
 entity-level analysis, and reproduction instructions.
 
+### Sensitivity to wording
+
+The [paired synthetic wording evaluation](docs/synthetic_rephrasing_evaluation_v0.1.md)
+shows how rephrasing the same scenario can change lexical signals. The
+[benchmark CI change](https://github.com/Alfredo-Martin-Gil/clinical-nlp-triage-open-source/pull/10)
+records how reference failure counts are checked in CI.
+
 ## What the repository demonstrates
 
 - translation of a clinical workflow problem into an inspectable prototype;

@@ -1,0 +1,17 @@
+pair_id,scenario,variant,triage_note
+D01,dyspnea,original,The patient reports dyspnea while walking.
+D01,dyspnea,rephrased,The patient reports difficulty breathing while walking.
+D02,dyspnea,original,Dyspnea at rest with cyanosis of the lips.
+D02,dyspnea,rephrased,Difficulty breathing at rest with bluish lips.
+D03,dyspnea,original,The patient reports shortness of breath when lying flat.
+D03,dyspnea,rephrased,When lying flat the patient reports shortness of breath.
+D04,dyspnea,original,Dyspnea after climbing stairs.
+D04,dyspnea,rephrased,Shortness of breath after climbing stairs.
+S01,syncope,original,Exertional syncope while running.
+S01,syncope,rephrased,The patient fainted while running.
+S02,syncope,original,Syncope without prodrome followed by spontaneous recovery.
+S02,syncope,rephrased,The patient fainted without warning and recovered on their own.
+S03,syncope,original,Fainted while standing with palpitations beforehand.
+S03,syncope,rephrased,Palpitations preceded fainting while standing.
+S04,syncope,original,The patient fainted on standing and recovered in one minute.
+S04,syncope,rephrased,After getting to their feet the patient passed out and came round after one minute.
