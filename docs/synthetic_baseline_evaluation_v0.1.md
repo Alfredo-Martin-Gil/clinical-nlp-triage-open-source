@@ -76,6 +76,12 @@ Accuracy is reported for completeness but is not an adequate safety metric.
 The primary technical concern is the large number of synthetic high-risk labels
 mapped to a low internal band.
 
+CI checks the synthetic reference counts for the current v0.3 baseline: 84
+cases labelled `high`, 38 `high` cases mapped to `low`, and 38 `high` cases
+with zero lexicon hits. If an intentional change affects these counts, review
+the regenerated report and update the CI expectations together with the
+reported results. These checks detect changes in the synthetic benchmark.
+
 ## 6. Confusion matrix
 
 | Project-assigned label | Predicted `high` | Predicted `intermediate` | Predicted `low` |
