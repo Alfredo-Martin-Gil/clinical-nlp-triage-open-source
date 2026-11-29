@@ -69,4 +69,14 @@ jobs:
           assert metrics["dataset_type"] == "synthetic"
           assert metrics["n"] == 180
           assert "not clinical validation" in metrics["interpretation_boundary"].lower()
+
+          expected_counts = {
+              "truth_high": 84,
+              "high_predicted_low": 38,
+              "zero_hit_truth_high": 38,
+          }
+          for metric, expected in expected_counts.items():
+              observed = metrics.get(metric)
+              if type(observed) is not int or observed != expected:
+                  raise SystemExit(f"{metric}: expected {expected}, observed {observed!r}")
           PY
