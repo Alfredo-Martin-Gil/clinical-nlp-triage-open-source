@@ -62,10 +62,15 @@ def main() -> int:
     args = parser.parse_args()
 
     df = pd.read_csv(args.predictions)
-    required = {"id", "text", "entity", "label", "risk_score", "risk_level"}
+    required = {
+        "id", "text", "entity", "label", "risk_score", "risk_level", "detected_red_flags"
+    }
     missing = sorted(required - set(df.columns))
     if missing:
         raise SystemExit(f"Missing columns: {', '.join(missing)}")
+
+    if df.empty:
+        raise SystemExit("Predictions contain no cases.")
 
     high = df[df["label"] == "high"]
     summary = {
@@ -79,18 +84,18 @@ def main() -> int:
             level: int((df["label"] == level).sum()) for level in LEVELS
         },
         "truth_high": int(len(high)),
-        "high_sensitivity_exact_band": round(
-            float((high["risk_level"] == "high").mean()), 4
+        "high_sensitivity_exact_band": (
+            round(float((high["risk_level"] == "high").mean()), 4) if len(high) else None
         ),
         "high_predicted_low": int((high["risk_level"] == "low").sum()),
-        "high_predicted_low_rate": round(
-            float((high["risk_level"] == "low").mean()), 4
+        "high_predicted_low_rate": (
+            round(float((high["risk_level"] == "low").mean()), 4) if len(high) else None
         ),
         "high_predicted_intermediate": int(
             (high["risk_level"] == "intermediate").sum()
         ),
-        "high_predicted_intermediate_rate": round(
-            float((high["risk_level"] == "intermediate").mean()), 4
+        "high_predicted_intermediate_rate": (
+            round(float((high["risk_level"] == "intermediate").mean()), 4) if len(high) else None
         ),
         "zero_hit_cases": int((df["risk_score"] == 0).sum()),
         "zero_hit_truth_high": int(
@@ -110,13 +115,11 @@ def main() -> int:
     args.json_out.parent.mkdir(parents=True, exist_ok=True)
     args.entity_csv.parent.mkdir(parents=True, exist_ok=True)
     args.errors_csv.parent.mkdir(parents=True, exist_ok=True)
-    args.json_out.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    args.json_out.write_text(json.dumps(summary, indent=2, allow_nan=False), encoding="utf-8")
     pd.DataFrame(summary["by_entity"]).to_csv(args.entity_csv, index=False)
 
     errors = df[df["label"] != df["risk_level"]].copy()
-    errors["error_type"] = errors.apply(
-        lambda row: f"{row['label']}->{row['risk_level']}", axis=1
-    )
+    errors["error_type"] = errors["label"] + "->" + errors["risk_level"]
     errors[
         [
             "id",
@@ -130,7 +133,7 @@ def main() -> int:
         ]
     ].to_csv(args.errors_csv, index=False)
 
-    print(json.dumps(summary, indent=2))
+    print(json.dumps(summary, indent=2, allow_nan=False))
     return 0
 
 
