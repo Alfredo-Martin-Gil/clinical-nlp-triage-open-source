@@ -76,6 +76,19 @@ G03 remains unresolved. Five author-labelled [regression notes](../data/syntheti
 repeated mentions, measurement scope, partial overlap, and a separate
 affirmed finding.
 
+## Two findings joined by and in engine 0.3.6
+
+A second lexicon match inherits `denies` or `denied` when only `and`
+separates it from the directly negated match. The second match must end
+before a full stop, semicolon, or the end of the note, with optional
+`today` or `now`. The annotation records the first term in
+`negation_inherited_from`. Longer lists and other conjunctions are
+outside this rule. The scoring bands remain based on literal matches.
+
+G03 was corrected. On the original challenge, the engine marked all 10
+negated occurrences and incorrectly marked 0 of 9 other occurrences.
+This is a regression result on the author-labelled synthetic set.
+
 ## Reproduce
 
 Run from the repository root with the requirements installed:

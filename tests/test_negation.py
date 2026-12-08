@@ -79,6 +79,42 @@ class TestExplicitNegation(unittest.TestCase):
                     ],
                 )
 
+    def test_direct_and_coordination_has_a_bounded_scope(self):
+        from triage.negation import annotate_mentions
+
+        cases = [
+            ("The patient denies dyspnea and palpitations today.",
+             "palpitations", [("denies", "dyspnea")]),
+            ("The patient denied fever and tachypnea; palpitations persist.",
+             "tachypnea", [("denied", "fever")]),
+            ("The patient denies fever but reports tachypnea.",
+             "tachypnea", [("", "")]),
+            ("The patient denies fever and tachypnea is present.",
+             "tachypnea", [("", "")]),
+            ("The patient denies fever and tachypnea measurements were unavailable.",
+             "tachypnea", [("", "")]),
+            ("The patient denies fever and tachypnea. Tachypnea developed later.",
+             "tachypnea", [("denies", "fever"), ("", "")]),
+            ("The patient denies fever. And tachypnea was observed.",
+             "tachypnea", [("", "")]),
+            ("The patient denies fever and\ntachypnea is documented.",
+             "tachypnea", [("", "")]),
+            ("The patient denies fever and tachypnea?",
+             "tachypnea", [("", "")]),
+        ]
+        for text, target, expected in cases:
+            with self.subTest(text=text):
+                mentions = annotate_mentions(
+                    text, ["dyspnea", "palpitations", "fever", "tachypnea"],
+                )
+                self.assertEqual(
+                    [
+                        (item["negation_cue"], item["negation_inherited_from"])
+                        for item in mentions if item["term"] == target
+                    ],
+                    expected,
+                )
+
     def test_no_cue_scope(self):
         from triage.negation import annotate_mentions
 

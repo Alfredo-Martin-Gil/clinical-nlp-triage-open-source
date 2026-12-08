@@ -18,6 +18,13 @@ NO_NON_FINDING_SUFFIX = re.compile(
 )
 
 
+AND_SEPARATOR = re.compile(r"[^\S\r\n]+and[^\S\r\n]+", re.IGNORECASE)
+COORDINATION_END = re.compile(
+    r"(?:[^\S\r\n]+(?:today|now))?[^\S\r\n]*(?:[.;]|$)",
+    re.IGNORECASE,
+)
+
+
 def annotate_mentions(text: str, terms: list[str]) -> list[dict[str, str]]:
     occurrences = []
     for term in terms:
@@ -45,7 +52,14 @@ def annotate_mentions(text: str, terms: list[str]) -> list[dict[str, str]]:
         if not cue_text:
             for parent_term, parent_start, parent_end, parent_cue in direct_negations:
                 contains = parent_start <= start and end <= parent_end
-                if contains and (parent_start, parent_end) != (start, end):
+                nested = contains and (parent_start, parent_end) != (start, end)
+                coordinated = (
+                    parent_cue in {"denies", "denied"}
+                    and parent_end < start
+                    and AND_SEPARATOR.fullmatch(text, parent_end, start)
+                    and COORDINATION_END.match(text, end)
+                )
+                if nested or coordinated:
                     cue_text = parent_cue
                     inherited_from = parent_term
                     break
