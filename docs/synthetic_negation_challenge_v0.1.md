@@ -1,0 +1,81 @@
+# Synthetic negation challenge
+
+## Protocol
+
+Twelve synthetic notes were authored separately from rule development. Before
+running the engine, the author recorded the expected negation status of 19
+lexicon-term occurrences. See the [notes](../data/synthetic_negation_challenge.csv)
+and [reference annotations](../data/synthetic_negation_challenge_reference.csv).
+The reference key is note ID, term, and occurrence number within that term in
+the note. Overlapping terms are counted separately. The reference has no
+independent adjudication.
+
+Here, `not_negated` means that the text does not deny the target finding at
+that occurrence. It includes uncertain and historical mentions and does not
+establish current presence. The only positive engine prediction is
+`explicitly_negated`.
+
+## Results
+
+The engine at commit `0e468e84759b53a30224077a7e45586045e650ac` identified
+7 of 10 negated mentions and incorrectly marked 2 of 9 other mentions as
+negated. All 19 output occurrences matched the reference keys.
+
+| Case | Finding | Observed error |
+|---|---|---|
+| G03 | palpitations | Missed the second term in a coordinated denial. |
+| G07 | fever | Mistook the lack of a recorded measurement for denial of fever. |
+| G08 | dyspnea | Mistook denial of a symptom-free interval for denial of dyspnea. |
+| G09 | unilateral weakness | Missed the cue after the finding. |
+| G10 | shortness of breath | Missed the shorter term nested inside the negated phrase. |
+
+In G07 and G08, the engine left the later affirmative mention unmarked. This
+challenge characterizes annotation behaviour on these synthetic examples.
+Keep the negation annotation separate from scoring while its scope errors
+remain unresolved.
+
+## Reproduce
+
+Run from the repository root with the requirements installed:
+
+```bash
+python src/rules_engine.py --notes data/synthetic_negation_challenge.csv --lexicon data/lexicon_redflags.csv --out outputs/synthetic_negation_challenge_predictions.csv
+python - <<'PY'
+import csv
+import json
+from collections import Counter
+
+with open("data/synthetic_negation_challenge_reference.csv", newline="") as file:
+    expected = {
+        (row["id"], row["term"], int(row["occurrence"])):
+        row["expected_negation"] == "negated"
+        for row in csv.DictReader(file)
+    }
+
+actual = {}
+with open("outputs/synthetic_negation_challenge_predictions.csv", newline="") as file:
+    for row in csv.DictReader(file):
+        occurrences = Counter()
+        for mention in json.loads(row["contextual_mentions"]):
+            term = mention["term"]
+            occurrences[term] += 1
+            key = (row["id"], term, occurrences[term])
+            if key in actual:
+                raise SystemExit(f"Duplicate output occurrence: {key}")
+            actual[key] = mention["negation_status"] == "explicitly_negated"
+
+if actual.keys() != expected.keys():
+    raise SystemExit(
+        f"Missing occurrences: {sorted(expected.keys() - actual.keys())}; "
+        f"unexpected occurrences: {sorted(actual.keys() - expected.keys())}"
+    )
+
+counts = Counter((expected[key], actual[key]) for key in expected)
+for reference, observed in ((True, True), (True, False), (False, True), (False, False)):
+    print(f"Reference negated={reference}, predicted negated={observed}: "
+          f"{counts[reference, observed]}")
+for key in expected:
+    if expected[key] != actual[key]:
+        print(f"{key}: expected negated={expected[key]}, observed {actual[key]}")
+PY
+```
