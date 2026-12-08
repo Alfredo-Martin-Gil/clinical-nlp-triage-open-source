@@ -46,6 +46,39 @@ class TestExplicitNegation(unittest.TestCase):
                     ],
                 )
 
+    def test_nested_negation_cases(self):
+        from triage.engine import run_baseline
+
+        cases = json.loads(
+            (REPO_ROOT / "data/synthetic_nested_negation_cases.json").read_text(
+                encoding="utf-8",
+            )
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            pd.DataFrame(
+                {"id": case["id"], "triage_note": case["text"]} for case in cases
+            ).to_csv(root / "notes.csv", index=False)
+            result = run_baseline(
+                root / "notes.csv", REPO_ROOT / "data/lexicon_redflags.csv",
+                root / "predictions.csv",
+            ).set_index("id")
+
+        for case in cases:
+            with self.subTest(case=case["id"]):
+                annotations = json.loads(result.at[case["id"], "contextual_mentions"])
+                self.assertCountEqual(
+                    [
+                        (item["term"], item["negation_status"], item["negation_cue"],
+                         item["negation_inherited_from"])
+                        for item in annotations
+                    ],
+                    [
+                        (term, "explicitly_negated" if cue else "not_classified", cue, source)
+                        for term, cue, source in case["expected"]
+                    ],
+                )
+
     def test_no_cue_scope(self):
         from triage.negation import annotate_mentions
 

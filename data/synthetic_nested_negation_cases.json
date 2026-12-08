@@ -1,0 +1,44 @@
+[
+  {
+    "id": "N01",
+    "text": "The patient denies severe shortness of breath today.",
+    "expected": [
+      ["severe shortness of breath", "denies", ""],
+      ["shortness of breath", "denies", "severe shortness of breath"]
+    ]
+  },
+  {
+    "id": "N02",
+    "text": "No severe shortness of breath. Shortness of breath developed later.",
+    "expected": [
+      ["severe shortness of breath", "no", ""],
+      ["shortness of breath", "no", "severe shortness of breath"],
+      ["shortness of breath", "", ""]
+    ]
+  },
+  {
+    "id": "N03",
+    "text": "No severe shortness of breath measurements were recorded.",
+    "expected": [
+      ["severe shortness of breath", "", ""],
+      ["shortness of breath", "", ""]
+    ]
+  },
+  {
+    "id": "N04",
+    "text": "No ongoing central chest pain radiating to the shoulder was reported.",
+    "expected": [
+      ["ongoing central chest pain", "no", ""],
+      ["chest pain radiating", "", ""]
+    ]
+  },
+  {
+    "id": "N05",
+    "text": "The patient denies severe shortness of breath but reports palpitations.",
+    "expected": [
+      ["severe shortness of breath", "denies", ""],
+      ["shortness of breath", "denies", "severe shortness of breath"],
+      ["palpitations", "", ""]
+    ]
+  }
+]

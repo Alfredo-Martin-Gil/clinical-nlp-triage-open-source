@@ -63,6 +63,19 @@ reference annotations. On the eight reserved notes, the rule missed 0 of 3
 negated occurrences and incorrectly marked 0 of 8 other occurrences.
 These author-labelled examples characterize only the tested phrase forms.
 
+## Nested matches in engine 0.3.5
+
+A match fully contained in a directly negated match inherits that cue for
+the same occurrence. The annotation records the enclosing term in
+`negation_inherited_from`. Separate occurrences and partial overlaps retain
+their own annotations. The scoring bands remain based on literal matches.
+
+G10 was corrected. On the original challenge, the engine marked 9 of 10
+negated occurrences and incorrectly marked 0 of 9 other occurrences.
+G03 remains unresolved. Five author-labelled [regression notes](../data/synthetic_nested_negation_cases.json) cover full containment,
+repeated mentions, measurement scope, partial overlap, and a separate
+affirmed finding.
+
 ## Reproduce
 
 Run from the repository root with the requirements installed:
