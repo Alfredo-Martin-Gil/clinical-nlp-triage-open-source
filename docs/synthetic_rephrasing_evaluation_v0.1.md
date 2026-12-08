@@ -28,6 +28,18 @@ python -c "import pandas as pd; d = pd.read_csv('outputs/synthetic_rephrasing_pr
 The pair IDs link the results below to the
 [original and rephrased notes](../data/synthetic_rephrasing_pairs.csv).
 
+## Regression check
+
+CI runs `tests/test_synthetic_rephrasing.py` as part of the existing test suite.
+The test compares matched terms, internal band, and signal status for each
+original and rephrased note. A failure identifies the pair, variant, and field
+that changed.
+
+If a baseline change is intentional, reproduce the paired evaluation and
+review the differences for each affected variant. Update the test expectations
+and the results in this report together, and explain the reason for the
+change in the pull request.
+
 ## Results
 
 - **5/8** pairs changed their set of matched terms.
