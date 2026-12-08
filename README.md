@@ -16,6 +16,8 @@ decision-support product, medical device, or patient-care tool**.
 > or provide instructions for a real patient. All current benchmark data are
 > synthetic. No clinical deployment or patient use has occurred.
 
+The [synthetic benchmark report](docs/synthetic_baseline_evaluation_v0.1.md) includes results from 180 synthetic notes, the confusion matrix, and instructions for reproducing the technical evaluation.
+
 ## Clinical problem explored
 
 Emergency and prehospital workflows often involve incomplete information,
