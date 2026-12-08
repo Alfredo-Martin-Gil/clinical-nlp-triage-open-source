@@ -37,7 +37,8 @@ The authoritative implementation is:
 - `data/notes_synthetic.csv` — 180 synthetic English-language notes with
   project-assigned labels;
 - `data/lexicon_redflags.csv` — English-language term list;
-- `tests/test_rules_engine.py` — nine software contract, boundary, and smoke tests;
+- `tests/test_rules_engine.py` — engine contract, boundary, and smoke tests;
+- `tests/test_benchmark_validation.py` — regression coverage for invalid benchmark inputs;
 - `.github/workflows/ci.yml` — unit-test, baseline-smoke, and synthetic-evaluation workflow;
 - `docs/synthetic_baseline_evaluation_v0.1.md` — current synthetic benchmark
   report and interpretation limits.
@@ -66,6 +67,11 @@ The legacy `risk_level` field is retained for output compatibility and only
 describes the count of configured lexical signals. A zero-hit `low` value is
 paired with `no_lexicon_signal_detected`, `clinical_risk_established=false`,
 mandatory human-review metadata, and a non-reassuring interpretation boundary.
+
+Missing or blank notes are marked `missing_note_text`. The legacy band remains
+`low` for output compatibility, and the message states that lexical matching
+could not be evaluated. The synthetic evaluator rejects rows with missing or
+blank text or invalid reference or prediction bands before computing metrics.
 
 The output bands are experimental project categories. They are not validated
 clinical triage levels and must not be interpreted as evidence that a patient is

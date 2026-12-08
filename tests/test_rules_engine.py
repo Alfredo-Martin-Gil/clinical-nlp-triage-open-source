@@ -41,6 +41,29 @@ class TestRulesEngineBaseline(unittest.TestCase):
         self.assertEqual(hits_to_risk_level(1), "intermediate")
         self.assertEqual(hits_to_risk_level(2), "high")
 
+    def test_missing_note_text_is_distinct_from_a_valid_zero_hit_note(self):
+        from triage.engine import run_baseline
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            notes = root / "notes.csv"
+            lexicon = root / "lexicon.csv"
+            pd.DataFrame({
+                "id": ["missing", "blank", "valid"],
+                "triage_note": [None, "   ", "A synthetic note."],
+            }).to_csv(notes, index=False)
+            pd.DataFrame({"term": ["dyspnea"]}).to_csv(lexicon, index=False)
+            result = run_baseline(notes, lexicon, root / "predictions.csv")
+
+        self.assertEqual(result["signal_status"].tolist(), [
+            "missing_note_text", "missing_note_text", "no_lexicon_signal_detected",
+        ])
+        self.assertEqual(result["risk_level"].tolist(), ["low", "low", "low"])
+        self.assertTrue(result["requires_human_contact"].all())
+        self.assertFalse(result["clinical_risk_established"].any())
+        self.assertIn("could not be evaluated", result.loc[0, "recommended_action"])
+        self.assertIn("could not be evaluated", result.loc[1, "recommended_action"])
+
     def test_lexicon_normalize_smoke(self):
         from triage.lexicon import normalize_terms
         df = pd.DataFrame({"term": [" Pain ", "pain", None, "Shock", "shock"]})

@@ -72,6 +72,20 @@ def main() -> int:
     if df.empty:
         raise SystemExit("Predictions contain no cases.")
 
+    for column in ("label", "risk_level"):
+        invalid = ~df[column].isin(LEVELS)
+        if invalid.any():
+            row = df.loc[invalid, ["id", column]].iloc[0]
+            raise SystemExit(
+                f"Invalid or missing {column} for case {row['id']}: {row[column]!r}. "
+                f"Expected one of: {', '.join(LEVELS)}."
+            )
+
+    missing_text = df["text"].fillna("").astype(str).str.strip().eq("")
+    if missing_text.any():
+        case_id = df.loc[missing_text, "id"].iloc[0]
+        raise SystemExit(f"Missing or blank text for case {case_id}.")
+
     high = df[df["label"] == "high"]
     summary = {
         "dataset_type": "synthetic",

@@ -30,7 +30,7 @@ from triage.lexicon import normalize_terms
 from triage.scoring import find_matched_terms as _find_matched_terms
 from triage.scoring import predict_label_from_hits
 
-ENGINE_VERSION = "0.3.0"
+ENGINE_VERSION = "0.3.1"
 INTERPRETATION_BOUNDARY = (
     "Lexical signal-count output only; clinical risk is not established. "
     "Research use with synthetic data only. Not for patient decisions."
@@ -62,6 +62,11 @@ class RiskPolicy:
     safety_notice: str = (
         "Experimental research prototype using synthetic data. It does not diagnose, "
         "triage or establish clinical risk. Do not use it for real-patient decisions."
+    )
+
+    missing_text_action: str = (
+        "Note text is missing or blank. Lexical matching could not be evaluated. "
+        "Do not use this output for patient decisions."
     )
 
 
@@ -153,17 +158,24 @@ def run_baseline(
     notes["decision_id"] = [str(uuid.uuid4()) for _ in range(len(notes))]
 
     # Detection + scoring
-    notes["_matched_terms"] = notes[text_column].apply(lambda t: find_matched_terms(t, terms))
+    missing_text = notes[text_column].fillna("").astype(str).str.strip().eq("")
+    notes["_matched_terms"] = notes[text_column].mask(missing_text, "").apply(
+        lambda text: find_matched_terms(text, terms)
+    )
     notes["risk_score"] = notes["_matched_terms"].apply(len)
     notes["risk_level"] = notes["risk_score"].apply(hits_to_risk_level)
     notes["signal_status"] = notes["risk_score"].apply(
         lambda hits: "no_lexicon_signal_detected" if hits == 0 else "lexicon_signal_detected"
     )
 
+    notes.loc[missing_text, "signal_status"] = "missing_note_text"
+
     # Policy outputs
     policy_out = notes["risk_level"].apply(lambda r: apply_policy(r, policy))
     notes["requires_human_contact"] = policy_out.apply(lambda x: x[0])
     notes["recommended_action"] = policy_out.apply(lambda x: x[1])
+
+    notes.loc[missing_text, "recommended_action"] = policy.missing_text_action
 
     # Explainability / trace
     notes["detected_red_flags"] = notes["_matched_terms"].apply(lambda xs: "|".join(xs))
