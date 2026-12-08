@@ -34,6 +34,18 @@ challenge characterizes annotation behaviour on these synthetic examples.
 Keep the negation annotation separate from scoring while its scope errors
 remain unresolved.
 
+## Scope correction in engine 0.3.3
+
+The rule leaves a mention unclassified when `no` applies to an immediately
+following measurement or reading, or to a hyphenated symptom-free interval
+or period. Direct negations still receive an annotation. These patterns
+cover selected phrase forms and do not resolve grammatical scope in general.
+
+On the same 19 reference occurrences, the two incorrect negation marks
+(G07 and G08) were removed. The engine still marked 7 of 10 negated
+occurrences and missed G03, G09, and G10. G07 and G08 were used to develop
+this correction, so the comparison is a regression check on this set.
+
 ## Reproduce
 
 Run from the repository root with the requirements installed:

@@ -13,6 +13,28 @@ from triage.engine import run_baseline
 
 
 class TestExplicitNegation(unittest.TestCase):
+    def test_no_cue_scope(self):
+        from triage.negation import annotate_mentions
+
+        cases = [
+            ("No fever measurements were recorded.", "fever", "not_classified"),
+            ("No dyspnea-free interval occurred.", "dyspnea", "not_classified"),
+            ("No hypotension readings were entered in the chart.", "hypotension", "not_classified"),
+            ("No palpitations–free period was reported.", "palpitations", "not_classified"),
+            ("No tachypnea was observed.", "tachypnea", "explicitly_negated"),
+            ("No fever. Measurements were recorded separately.", "fever", "explicitly_negated"),
+            ("No fever and no cyanosis.", "cyanosis", "explicitly_negated"),
+            ("No cyanosis measurements. Cyanosis is visible.", "cyanosis", "not_classified"),
+        ]
+        for text, term, expected in cases:
+            with self.subTest(text=text, term=term):
+                mentions = annotate_mentions(text, [term])
+                self.assertTrue(mentions)
+                self.assertEqual(
+                    {mention["negation_status"] for mention in mentions},
+                    {expected},
+                )
+
     def test_context_annotations_preserve_literal_matches(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
