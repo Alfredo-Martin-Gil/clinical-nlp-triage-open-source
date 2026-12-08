@@ -89,9 +89,7 @@ output semantics, failure messaging, test coverage, and CI reproducibility.
 | Zero-hit cases labelled `high` | 38 |
 
 These results demonstrate major coverage and failure-behaviour limitations.
-They do not constitute clinical performance estimates. See
-`docs/synthetic_baseline_evaluation_v0.1.md` for the full confusion matrix,
-entity-level analysis, and reproduction instructions.
+They do not constitute clinical performance estimates. See the [synthetic benchmark report](docs/synthetic_baseline_evaluation_v0.1.md) for the full confusion matrix, entity-level analysis, and reproduction instructions.
 
 ### Sensitivity to wording
 
