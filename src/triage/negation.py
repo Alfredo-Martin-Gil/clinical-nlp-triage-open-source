@@ -12,7 +12,7 @@ POSTPOSED_ABSENCE = re.compile(
 )
 
 NO_NON_FINDING_SUFFIX = re.compile(
-    r"(?:[^\S\r\n]+(?:measurements?|readings?)\b"
+    r"(?:[^\S\r\n]+(?:measurements?|readings?|documentation|records)\b"
     r"|[-‐‑–—]free[^\S\r\n]+(?:intervals?|periods?)\b)",
     re.IGNORECASE,
 )

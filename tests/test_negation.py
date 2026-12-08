@@ -119,6 +119,12 @@ class TestExplicitNegation(unittest.TestCase):
         from triage.negation import annotate_mentions
 
         cases = [
+            ("No dyspnea documentation was available. Dyspnea began this afternoon.",
+             "dyspnea", "not_classified"),
+            ("No cyanosis documentation was available.", "cyanosis", "not_classified"),
+            ("No fever records were available.", "fever", "not_classified"),
+            ("No dyspnea was reported.", "dyspnea", "explicitly_negated"),
+            ("No cyanosis. Documentation was incomplete.", "cyanosis", "explicitly_negated"),
             ("No fever measurements were recorded.", "fever", "not_classified"),
             ("No dyspnea-free interval occurred.", "dyspnea", "not_classified"),
             ("No hypotension readings were entered in the chart.", "hypotension", "not_classified"),

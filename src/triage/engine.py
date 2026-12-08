@@ -32,7 +32,7 @@ from triage.negation import annotate_mentions
 from triage.scoring import find_matched_terms as _find_matched_terms
 from triage.scoring import predict_label_from_hits
 
-ENGINE_VERSION = "0.3.6"
+ENGINE_VERSION = "0.3.7"
 INTERPRETATION_BOUNDARY = (
     "Lexical signal-count output only; clinical risk is not established. "
     "Research use with synthetic data only. Not for patient decisions."
