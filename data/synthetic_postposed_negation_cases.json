@@ -1,0 +1,56 @@
+{
+  "development": [
+    {
+      "id": "D01",
+      "text": "Unilateral weakness is absent on examination.",
+      "expected_cues": {"unilateral weakness": "is absent"}
+    },
+    {
+      "id": "D02",
+      "text": "Dyspnea is not absent.",
+      "expected_cues": {"dyspnea": ""}
+    }
+  ],
+  "reserved": [
+    {
+      "id": "R01",
+      "text": "Cyanosis was absent on examination. Tachypnea was observed.",
+      "expected_cues": {"cyanosis": "was absent", "tachypnea": ""}
+    },
+    {
+      "id": "R02",
+      "text": "Facial droop is absent; slurred speech persists.",
+      "expected_cues": {"facial droop": "is absent", "slurred speech": ""}
+    },
+    {
+      "id": "R03",
+      "text": "Unilateral weakness is less severe.",
+      "expected_cues": {"unilateral weakness": ""}
+    },
+    {
+      "id": "R04",
+      "text": "Aphasia was not absent on examination.",
+      "expected_cues": {"aphasia": ""}
+    },
+    {
+      "id": "R05",
+      "text": "Hypotension is absent from the notes.",
+      "expected_cues": {"hypotension": ""}
+    },
+    {
+      "id": "R06",
+      "text": "Fever is absent?",
+      "expected_cues": {"fever": ""}
+    },
+    {
+      "id": "R07",
+      "text": "Palpitations were reported yesterday. Dyspnea is absent.",
+      "expected_cues": {"palpitations": "", "dyspnea": "is absent"}
+    },
+    {
+      "id": "R08",
+      "text": "Fever is possibly absent.",
+      "expected_cues": {"fever": ""}
+    }
+  ]
+}

@@ -46,6 +46,23 @@ On the same 19 reference occurrences, the two incorrect negation marks
 occurrences and missed G03, G09, and G10. G07 and G08 were used to develop
 this correction, so the comparison is a regression check on this set.
 
+## Postposed absence in engine 0.3.4
+
+A matched term immediately followed by `is absent` or `was absent` is marked
+as explicitly negated when the clause ends there or after `on examination`.
+The annotation records the cue for that occurrence. The scoring bands remain
+based on literal matches.
+
+On the original challenge, G09 was corrected and G07 and G08 remained
+unclassified. The engine marked 8 of 10 negated occurrences and incorrectly
+marked 0 of 9 other occurrences. G03 and G10 remain unresolved.
+
+The [synthetic cases](../data/synthetic_postposed_negation_cases.json) were
+labelled before implementation. The two development notes matched their
+reference annotations. On the eight reserved notes, the rule missed 0 of 3
+negated occurrences and incorrectly marked 0 of 8 other occurrences.
+These author-labelled examples characterize only the tested phrase forms.
+
 ## Reproduce
 
 Run from the repository root with the requirements installed:
