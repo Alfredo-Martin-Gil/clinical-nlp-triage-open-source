@@ -22,15 +22,17 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import List
 import hashlib
+import json
 import uuid
 
 import pandas as pd
 
 from triage.lexicon import normalize_terms
+from triage.negation import annotate_mentions
 from triage.scoring import find_matched_terms as _find_matched_terms
 from triage.scoring import predict_label_from_hits
 
-ENGINE_VERSION = "0.3.1"
+ENGINE_VERSION = "0.3.2"
 INTERPRETATION_BOUNDARY = (
     "Lexical signal-count output only; clinical risk is not established. "
     "Research use with synthetic data only. Not for patient decisions."
@@ -131,6 +133,7 @@ def run_baseline(
     - signal_status
     - clinical_risk_established
     - negation_handling
+    - contextual_mentions
     - lexicon_columns_used
     - interpretation_boundary
     """
@@ -182,6 +185,10 @@ def run_baseline(
     notes["safety_notice"] = policy.safety_notice
     notes["clinical_risk_established"] = False
     notes["negation_handling"] = "not_implemented"
+    notes["contextual_mentions"] = [
+        json.dumps(annotate_mentions(str(text), matched), ensure_ascii=False)
+        for text, matched in zip(notes[text_column], notes["_matched_terms"])
+    ]
     notes["lexicon_columns_used"] = "term"
     notes["interpretation_boundary"] = INTERPRETATION_BOUNDARY
 

@@ -1,0 +1,17 @@
+pair_id,dimension,target_term,variant,expected_context,triage_note
+N01,negation,dyspnea,reference,present_now,Patient reports dyspnea now.
+N01,negation,dyspnea,contrast,negated_now,Patient denies dyspnea now.
+N02,negation,palpitations,reference,present_now,Patient reports palpitations now.
+N02,negation,palpitations,contrast,negated_now,Patient denies palpitations now.
+N03,negation,facial droop,reference,present_now,"Slurred speech is present. Facial droop is present on examination."
+N03,negation,facial droop,contrast,negated_now,"Slurred speech is present. No facial droop on examination."
+N04,negation,fever,reference,present_now,"Patient reports tachypnea and confirms fever today."
+N04,negation,fever,contrast,negated_now,"Patient reports tachypnea and denies fever today."
+T01,temporality,exertional syncope,reference,present_now,Exertional syncope occurred during today's episode.
+T01,temporality,exertional syncope,contrast,remote_history,Exertional syncope occurred two years ago.
+T02,temporality,persistent vomiting,reference,present_now,Patient reports persistent vomiting during today's episode.
+T02,temporality,persistent vomiting,contrast,remote_history,Patient reports persistent vomiting during an episode two years ago.
+T03,temporality,vision loss,reference,present_now,"Facial droop is present. Patient reports vision loss during today's episode."
+T03,temporality,vision loss,contrast,remote_history,"Facial droop is present. Patient reports vision loss two years ago."
+T04,temporality,hypotension,reference,present_now,"Fever is documented today. Hypotension was documented today."
+T04,temporality,hypotension,contrast,remote_history,"Fever is documented today. Hypotension was documented two years ago."
