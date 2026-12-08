@@ -88,8 +88,9 @@ output semantics, failure messaging, test coverage, and CI reproducibility.
 | Cases with zero lexicon hits | 106/180 (58.9%) |
 | Zero-hit cases labelled `high` | 38 |
 
-These results demonstrate major coverage and failure-behaviour limitations.
-They do not constitute clinical performance estimates. See the [synthetic benchmark report](docs/synthetic_baseline_evaluation_v0.1.md) for the full confusion matrix, entity-level analysis, and reproduction instructions.
+Of the 84 synthetic notes labelled `high` by the project, 38 had no lexicon matches and were assigned to the baseline's internal `low` band. This shows a coverage gap on the synthetic dataset. The `low` band indicates zero lexicon matches and cannot establish a patient's clinical risk.
+
+See the [synthetic benchmark report](docs/synthetic_baseline_evaluation_v0.1.md) for the full confusion matrix, entity-level analysis, and reproduction instructions.
 
 ### Sensitivity to wording
 
