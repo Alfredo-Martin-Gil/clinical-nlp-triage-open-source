@@ -58,9 +58,11 @@ For each note, the baseline:
 6. marks whether any configured lexicon signal was detected and explicitly
    states that clinical risk is not established.
 
-The current engine **does not implement** lexicon weighting, negation handling,
-temporal reasoning, past-history interpretation, semantic matching, or a
-validated uncertainty model. The `weight` column in the lexicon is not used by
+The engine records explicit negation cues for supported phrase patterns in
+`contextual_mentions`, with an annotation for each matched occurrence. The
+scoring bands still use literal matches, including explicitly negated mentions.
+The engine does not implement lexicon weighting, temporal reasoning, past-history
+interpretation, semantic matching, or a validated uncertainty model. The `weight` column in the lexicon is not used by
 the authoritative engine.
 
 The legacy `risk_level` field is retained for output compatibility and only
@@ -104,6 +106,15 @@ The [paired synthetic wording evaluation](docs/synthetic_rephrasing_evaluation_v
 shows how rephrasing the same scenario can change lexical signals. The
 [benchmark CI change](https://github.com/Alfredo-Martin-Gil/clinical-nlp-triage-open-source/pull/10)
 records how reference failure counts are checked in CI.
+
+The [synthetic negation challenge](docs/synthetic_negation_challenge_v0.1.md)
+documents case G09, where `is absent` follows the finding. To run the
+postposed-absence regression from the repository root after installing the
+requirements:
+
+```bash
+python -m unittest discover -s tests -p "test_negation.py" -k test_postposed_absence_cases -v
+```
 
 ## What the repository demonstrates
 
